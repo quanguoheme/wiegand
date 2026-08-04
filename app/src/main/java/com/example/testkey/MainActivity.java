@@ -255,34 +255,38 @@ public class MainActivity extends Activity {
 
     /**
      * 将一个 Wiegand 事件格式化后显示到 UI
+     *
+     * 驱动 flags 语义（来自 wiegand.c）：
+     *   flags = 0x00                          → 长度合法 + 奇偶校验通过（正常）
+     *   flags & FLAG_PARITY_ERROR  != 0       → 奇偶校验失败
+     *   flags & FLAG_FIFO_OVERFLOW != 0       → FIFO 溢出，有数据被丢弃
+     *
      * 格式：[时间] W位数 | data=十进制(0x十六进制) | raw=0x原始 | seq=序号 | 校验状态 | flags
      *
      * @param event JNI 返回的事件对象
      */
     private void onEventReceived(WiegandEvent event) {
         // 奇偶校验状态
-        boolean checked = event.isParityChecked();
-        boolean valid   = event.isParityValid();
-
+        // 驱动只在失败时设置 FLAG_PARITY_ERROR，flags=0x00 即表示通过
         String parityText;
         int parityColor;
-        if (!checked) {
-            parityText  = "未校验  ";
-            parityColor = Color.GRAY;
-        } else if (valid) {
+        if (event.isParityOk()) {
             parityText  = "校验✔ OK";
-            parityColor = Color.parseColor("#4CAF50"); // 绿色
+            parityColor = Color.parseColor("#4CAF50"); // 绿色：通过
         } else {
             parityText  = "校验✘ NG";
-            parityColor = Color.parseColor("#F44336"); // 红色
+            parityColor = Color.parseColor("#F44336"); // 红色：失败
         }
+
+        // FIFO 溢出提示（有事件被驱动丢弃）
+        String overflowText = event.isFifoOverflow() ? " [FIFO溢出!]" : "";
 
         // 将 native 纳秒时间戳转为可读时间
         String time = sdf.format(new Date(event.timestampNs / 1000000L));
 
         // 拼接一行日志
         String line = String.format(Locale.getDefault(),
-                "[%s] W%d | data=%d(0x%X) | raw=0x%X | seq=%d | %s | flags=0x%02X",
+                "[%s] W%d | data=%d(0x%X) | raw=0x%X | seq=%d | %s | flags=0x%02X%s",
                 time,
                 event.bits,
                 event.data,
@@ -290,7 +294,8 @@ public class MainActivity extends Activity {
                 event.raw,
                 event.sequence,
                 parityText,
-                event.flags);
+                event.flags,
+                overflowText);
 
         Log.i(TAG, line);
         appendUiLog(line, parityColor);

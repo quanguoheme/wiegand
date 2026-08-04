@@ -2,33 +2,58 @@ package hdx.wiegand;
 
 /**
  * Wiegand 事件数据类
- * JNI 构造器签名: (IJJJJI)V
- * 对应 C 结构体 wiegand_event 字段
+ *
+ * JNI 构造器签名：(IJJJJI)V，参数顺序：
+ *   int  bits        -- 数据位数（26 或 34）
+ *   long data        -- 解析后的卡号数据（去掉奇偶校验位）
+ *   long raw         -- 原始数据（含奇偶校验位）
+ *   long sequence    -- 事件序号
+ *   long timestampNs -- 事件时间戳（纳秒）
+ *   int  flags       -- 标志位
+ *
+ * flags 定义（来自内核 linux/wiegand.h，驱动 wiegand.c 第 217-218 行）：
+ *   flags = 0x00                          → 校验通过（正常）
+ *   flags & WIEGAND_EVENT_FLAG_PARITY_ERROR != 0 → 奇偶校验失败
+ *   flags & WIEGAND_EVENT_FLAG_FIFO_OVERFLOW != 0 → FIFO 溢出，有数据丢失
  */
 public class WiegandEvent {
-    /** 数据位数，26 或 34 */
-    public final int bits;
-    /** 解析后的数据值（去掉奇偶校验位之后） */
-    public final long data;
-    /** 原始数据（含奇偶校验位） */
-    public final long raw;
-    /** 事件序号 */
-    public final long sequence;
-    /** 事件时间戳，单位纳秒 */
-    public final long timestampNs;
+
     /**
-     * 标志位：
-     *   bit0 = WIEGAND_FLAG_PARITY_VALID  (奇偶校验通过)
-     *   bit1 = WIEGAND_FLAG_PARITY_CHECKED (已进行校验)
+     * 奇偶校验失败标志
+     * 驱动代码：if (!parity_valid) event.flags |= WIEGAND_EVENT_FLAG_PARITY_ERROR;
+     * flags=0x00 时表示校验通过；该位被置位时表示校验失败
+     */
+    public static final int FLAG_PARITY_ERROR   = 0x01;
+
+    /**
+     * FIFO 溢出标志：上层读取速度落后，有事件被丢弃
+     * 驱动代码：event.flags |= WIEGAND_EVENT_FLAG_FIFO_OVERFLOW;
+     */
+    public static final int FLAG_FIFO_OVERFLOW  = 0x02;
+
+    /** 数据位数，26（Wiegand26）或 34（Wiegand34） */
+    public final int bits;
+
+    /** 解析后的卡号数据（去掉首尾奇偶校验位后的有效位） */
+    public final long data;
+
+    /** 原始数据（含奇偶校验位的完整位流） */
+    public final long raw;
+
+    /** 事件序号，从 1 开始递增，重启后重置 */
+    public final long sequence;
+
+    /** 事件时间戳，单位纳秒，来自 ktime_get_ns() */
+    public final long timestampNs;
+
+    /**
+     * 标志位原始值
+     * 正常情况下为 0x00（长度合法 + 奇偶校验通过）
      */
     public final int flags;
 
-    /** 校验位标志常量 */
-    public static final int FLAG_PARITY_VALID   = 0x01;
-    public static final int FLAG_PARITY_CHECKED = 0x02;
-
     /**
-     * 由 JNI 层调用，参数顺序与签名 (IJJJJI)V 一一对应
+     * 由 JNI 层调用，参数顺序与签名 (IJJJJI)V 严格对应
      */
     public WiegandEvent(int bits, long data, long raw, long sequence,
                         long timestampNs, int flags) {
@@ -40,14 +65,24 @@ public class WiegandEvent {
         this.flags       = flags;
     }
 
-    /** 是否已进行奇偶校验 */
-    public boolean isParityChecked() {
-        return (flags & FLAG_PARITY_CHECKED) != 0;
+    /**
+     * 奇偶校验是否通过
+     * 驱动只在校验失败时才设置 FLAG_PARITY_ERROR，
+     * 因此 flags=0x00 即代表校验通过。
+     *
+     * @return true 表示奇偶校验通过
+     */
+    public boolean isParityOk() {
+        return (flags & FLAG_PARITY_ERROR) == 0;
     }
 
-    /** 奇偶校验是否通过 */
-    public boolean isParityValid() {
-        return (flags & FLAG_PARITY_VALID) != 0;
+    /**
+     * 是否发生了 FIFO 溢出（有事件被驱动丢弃）
+     *
+     * @return true 表示本事件之前有事件因 FIFO 满而被丢弃
+     */
+    public boolean isFifoOverflow() {
+        return (flags & FLAG_FIFO_OVERFLOW) != 0;
     }
 
     @Override
@@ -56,6 +91,7 @@ public class WiegandEvent {
                 + ", data=0x" + Long.toHexString(data)
                 + ", raw=0x" + Long.toHexString(raw)
                 + ", seq=" + sequence
+                + ", parityOk=" + isParityOk()
                 + ", flags=0x" + Integer.toHexString(flags) + "}";
     }
 }
