@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="12dp">
+
+    <!-- 标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Wiegand 读卡测试"
+            android:textColor="#E0E0E0"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- 状态指示灯（圆形） -->
+        <View
+            android:id="@+id/view_indicator"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:background="@drawable/circle_indicator"
+            android:layout_marginEnd="6dp"/>
+    </LinearLayout>
+
+    <!-- 状态文字 -->
+    <TextView
+        android:id="@+id/tv_wiegand_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="就绪"
+        android:textColor="#9E9E9E"
+        android:textSize="14sp"
+        android:paddingBottom="10dp"/>
+
+    <!-- 统计信息行 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="格式："
+            android:textColor="#9E9E9E"
+            android:textSize="12sp"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="[时间] W位数 | data=十进制(0x十六进制) | raw=0x原始 | seq=序号 | 校验状态 | flags"
+            android:textColor="#616161"
+            android:textSize="11sp"/>
+    </LinearLayout>
+
+    <!-- 控制按钮行 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="10dp">
+
+        <Button
+            android:id="@+id/btn_wiegand_start"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="▶ 开始读取"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/btn_bg_green"
+            android:padding="0dp"/>
+
+        <Button
+            android:id="@+id/btn_wiegand_stop"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="■ 停止"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/btn_bg_red"
+            android:padding="0dp"/>
+
+        <Button
+            android:id="@+id/btn_wiegand_clear"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="清除日志"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/btn_bg_gray"
+            android:padding="0dp"/>
+    </LinearLayout>
+
+    <!-- 日志分隔线 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#2C2C2C"
+        android:layout_marginBottom="6dp"/>
+
+    <!-- 列标题 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="  # 时间           协议    数据(Dec/Hex)            校验"
+        android:textColor="#546E7A"
+        android:textSize="11sp"
+        android:fontFamily="monospace"
+        android:paddingBottom="4dp"/>
+
+    <!-- 日志滚动区域（占满剩余高度） -->
+    <ScrollView
+        android:id="@+id/scroll_wiegand"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1A1A2E"
+        android:padding="6dp">
+
+        <TextView
+            android:id="@+id/tv_wiegand_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#B0BEC5"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="3dp"
+            android:textIsSelectable="true"/>
+
+    </ScrollView>
+
+</LinearLayout>
