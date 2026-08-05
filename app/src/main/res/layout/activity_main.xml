@@ -48,7 +48,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Device QR Code"
+                    android:text="@string/device_qr_code"
                     android:textColor="#000000"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -62,7 +62,7 @@
                     android:textSize="12sp"
                     android:maxLines="4"
                     android:ellipsize="end"
-                    android:text="QR content" />
+                    android:text="@string/qr_content_placeholder" />
             </LinearLayout>
         </LinearLayout>
 
@@ -120,7 +120,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:text="(switch sim slots) Switch SIM card"
+                android:text="@string/sim_switch_hint"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:maxLines="2" />
@@ -140,7 +140,7 @@
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
                 android:layout_gravity="fill_horizontal"
-                android:text="Show 8.8.8" />
+                android:text="@string/btn_show_888" />
 
             <Button
                 android:id="@+id/button3"
@@ -148,7 +148,7 @@
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
                 android:layout_gravity="fill_horizontal"
-                android:text="Test LED8" />
+                android:text="@string/btn_test_led8" />
 
             <Button
                 android:id="@+id/button5_camera_led"
@@ -156,7 +156,7 @@
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
                 android:layout_gravity="fill_horizontal"
-                android:text="Relay test" />
+                android:text="@string/btn_relay_test" />
 
         </GridLayout>
 

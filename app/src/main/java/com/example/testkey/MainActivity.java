@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
 
         // 检查 native 库是否加载成功
         if (!WiegandNative.isLibLoaded()) {
-            setStatus("[错误] libhdxwiegand.so 加载失败，请检查 /vendor/lib64/", Color.RED);
+            setStatus(getString(R.string.status_lib_load_failed), Color.RED);
             btnStart.setEnabled(false);
         }
 
@@ -106,7 +106,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        setStatus("就绪，点击「开始读取」", Color.GRAY);
+        setStatus(getString(R.string.status_ready_hint), Color.GRAY);
     }
 
     @Override
@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
         running.set(true);
         btnStart.setEnabled(false);
         btnStop.setEnabled(true);
-        setStatus("正在读取...", Color.parseColor("#2196F3"));
+        setStatus(getString(R.string.status_reading), Color.parseColor("#2196F3"));
 
         executor = Executors.newSingleThreadExecutor();
         executor.execute(new Runnable() {
@@ -169,7 +169,7 @@ public class MainActivity extends Activity {
             public void run() {
                 btnStart.setEnabled(true);
                 btnStop.setEnabled(false);
-                setStatus("已停止", Color.GRAY);
+                setStatus(getString(R.string.status_stopped), Color.GRAY);
             }
         });
     }
@@ -187,11 +187,11 @@ public class MainActivity extends Activity {
             handle = WiegandNative.nativeOpen();
             nativeHandle = handle;
             Log.i(TAG, "nativeOpen handle=" + handle);
-            appendUiLog("[系统] /dev/wiegand 打开成功，handle=" + handle,
+            appendUiLog(getString(R.string.msg_device_open_ok) + handle,
                     Color.parseColor("#4CAF50"));
         } catch (Exception e) {
             Log.e(TAG, "nativeOpen 失败: " + e.getMessage());
-            final String msg = "打开设备失败: " + e.getMessage();
+            final String msg = getString(R.string.msg_open_failed) + e.getMessage();
             mainHandler.post(new Runnable() {
                 @Override
                 public void run() {
@@ -244,7 +244,7 @@ public class MainActivity extends Activity {
             public void run() {
                 btnStart.setEnabled(true);
                 btnStop.setEnabled(false);
-                setStatus("已停止", Color.GRAY);
+                setStatus(getString(R.string.status_stopped), Color.GRAY);
             }
         });
     }
@@ -271,15 +271,15 @@ public class MainActivity extends Activity {
         String parityText;
         int parityColor;
         if (event.isParityOk()) {
-            parityText  = "校验✔ OK";
+            parityText  = getString(R.string.parity_ok);
             parityColor = Color.parseColor("#4CAF50"); // 绿色：通过
         } else {
-            parityText  = "校验✘ NG";
+            parityText  = getString(R.string.parity_ng);
             parityColor = Color.parseColor("#F44336"); // 红色：失败
         }
 
         // FIFO 溢出提示（有事件被驱动丢弃）
-        String overflowText = event.isFifoOverflow() ? " [FIFO溢出!]" : "";
+        String overflowText = event.isFifoOverflow() ? getString(R.string.fifo_overflow) : "";
 
         // 将 native 纳秒时间戳转为可读时间
         String time = sdf.format(new Date(event.timestampNs / 1000000L));

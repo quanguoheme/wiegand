@@ -1,9 +1,40 @@
 <resources>
     <string name="app_name">wei_gen_demo</string>
+
+    <!-- 电源 / ACC 状态 -->
     <string name="power_status_ac_charging">AC 插入 充电中</string>
     <string name="power_status_ac_full">AC 插入 已充满</string>
     <string name="power_status_ac_plugged_not_charging">AC 插入 未充电</string>
     <string name="power_status_ac_unplugged_not_charging">AC 未插入 未充电</string>
     <string name="acc_status_plugged">ACC插入</string>
     <string name="acc_status_unplugged">ACC未插入</string>
+
+    <!-- 主界面 -->
+    <string name="device_qr_code">设备二维码</string>
+    <string name="qr_content_placeholder">二维码内容</string>
+    <string name="sim_switch_hint">切换后 SIM 状态自动刷新</string>
+    <string name="btn_show_888">显示 8.8.8</string>
+    <string name="btn_test_led8">测试 LED8</string>
+    <string name="btn_relay_test">继电器测试</string>
+
+    <!-- Wiegand 界面：布局文字 -->
+    <string name="wiegand_title">Wiegand 读卡测试</string>
+    <string name="wiegand_status_ready">就绪</string>
+    <string name="wiegand_format_label">格式：</string>
+    <string name="wiegand_format_hint">格式：[时间] W位数 | data=十进制(0x十六进制) | raw=0x原始 | seq=序号 | 校验状态 | flags</string>
+    <string name="wiegand_col_header">  # 时间           协议    数据(Dec/Hex)            校验</string>
+    <string name="btn_start_read">&#9654; 开始读取</string>
+    <string name="btn_stop">&#9632; 停止</string>
+    <string name="btn_clear_log">清除日志</string>
+
+    <!-- Wiegand 界面：运行时状态（Java 通过 getString 使用） -->
+    <string name="status_ready_hint">就绪，点击「开始读取」</string>
+    <string name="status_reading">正在读取…</string>
+    <string name="status_stopped">已停止</string>
+    <string name="status_lib_load_failed">[错误] libhdxwiegand.so 加载失败，请检查 /vendor/lib64/</string>
+    <string name="msg_device_open_ok">[系统] /dev/wiegand 打开成功，handle=</string>
+    <string name="msg_open_failed">打开设备失败: </string>
+    <string name="parity_ok">校验&#10004; OK</string>
+    <string name="parity_ng">校验&#10008; NG</string>
+    <string name="fifo_overflow"> [FIFO溢出!]</string>
 </resources>

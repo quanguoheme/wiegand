@@ -18,7 +18,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Wiegand 读卡测试"
+            android:text="@string/wiegand_title"
             android:textColor="#E0E0E0"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -37,7 +37,7 @@
         android:id="@+id/tv_wiegand_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="就绪"
+        android:text="@string/wiegand_status_ready"
         android:textColor="#9E9E9E"
         android:textSize="14sp"
         android:paddingBottom="10dp"/>
@@ -52,7 +52,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="格式："
+            android:text="@string/wiegand_format_label"
             android:textColor="#9E9E9E"
             android:textSize="12sp"/>
 
@@ -60,7 +60,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="[时间] W位数 | data=十进制(0x十六进制) | raw=0x原始 | seq=序号 | 校验状态 | flags"
+            android:text="@string/wiegand_format_hint"
             android:textColor="#616161"
             android:textSize="11sp"/>
     </LinearLayout>
@@ -78,7 +78,7 @@
             android:layout_height="40dp"
             android:layout_weight="1"
             android:layout_marginEnd="6dp"
-            android:text="▶ 开始读取"
+            android:text="@string/btn_start_read"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:background="@drawable/btn_bg_green"
@@ -90,7 +90,7 @@
             android:layout_height="40dp"
             android:layout_weight="1"
             android:layout_marginEnd="6dp"
-            android:text="■ 停止"
+            android:text="@string/btn_stop"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:background="@drawable/btn_bg_red"
@@ -101,7 +101,7 @@
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
-            android:text="清除日志"
+            android:text="@string/btn_clear_log"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:background="@drawable/btn_bg_gray"
@@ -119,7 +119,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="  # 时间           协议    数据(Dec/Hex)            校验"
+        android:text="@string/wiegand_col_header"
         android:textColor="#546E7A"
         android:textSize="11sp"
         android:fontFamily="monospace"

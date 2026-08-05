@@ -1,9 +1,40 @@
 <resources>
     <string name="app_name">wei_gen_demo</string>
+
+    <!-- Power / ACC status -->
     <string name="power_status_ac_charging">AC plugged, charging</string>
     <string name="power_status_ac_full">AC plugged, full</string>
     <string name="power_status_ac_plugged_not_charging">AC plugged, not charging</string>
     <string name="power_status_ac_unplugged_not_charging">AC unplugged, not charging</string>
     <string name="acc_status_plugged">ACC plugged</string>
     <string name="acc_status_unplugged">ACC unplugged</string>
+
+    <!-- Main screen -->
+    <string name="device_qr_code">Device QR Code</string>
+    <string name="qr_content_placeholder">QR content</string>
+    <string name="sim_switch_hint">SIM status refreshes automatically after switching</string>
+    <string name="btn_show_888">Show 8.8.8</string>
+    <string name="btn_test_led8">Test LED8</string>
+    <string name="btn_relay_test">Relay Test</string>
+
+    <!-- Wiegand screen: layout -->
+    <string name="wiegand_title">Wiegand Card Reader Test</string>
+    <string name="wiegand_status_ready">Ready</string>
+    <string name="wiegand_format_label">Format: </string>
+    <string name="wiegand_format_hint">Format: [time] W-bits | data=dec(0xhex) | raw=0xraw | seq=N | parity | flags</string>
+    <string name="wiegand_col_header">  # Time            Proto   Data(Dec/Hex)           Parity</string>
+    <string name="btn_start_read">&#9654; Start Read</string>
+    <string name="btn_stop">&#9632; Stop</string>
+    <string name="btn_clear_log">Clear Log</string>
+
+    <!-- Wiegand screen: runtime status (used in Java via getString) -->
+    <string name="status_ready_hint">Ready, tap &#8220;Start Read&#8221;</string>
+    <string name="status_reading">Reading&#8230;</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_lib_load_failed">[ERR] libhdxwiegand.so load failed, check /vendor/lib64/</string>
+    <string name="msg_device_open_ok">[SYS] /dev/wiegand opened, handle=</string>
+    <string name="msg_open_failed">Open device failed: </string>
+    <string name="parity_ok">Parity&#10004; OK</string>
+    <string name="parity_ng">Parity&#10008; NG</string>
+    <string name="fifo_overflow"> [FIFO Overflow!]</string>
 </resources>
